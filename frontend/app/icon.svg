@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Daymark">
+  <defs>
+    <linearGradient id="dm" x1="4" y1="4" x2="28" y2="28">
+      <stop offset="0%" stop-color="#a5b4fc"/>
+      <stop offset="55%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#5eead4"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="8" fill="#0b0c12"/>
+  <text
+    x="16"
+    y="16.5"
+    dominant-baseline="central"
+    text-anchor="middle"
+    font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+    font-size="17"
+    font-weight="800"
+    fill="url(#dm)"
+  >
+    D
+  </text>
+</svg>

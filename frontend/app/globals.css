@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+:root {
+  /* Neutral dark grey background */
+  --page-gradient:
+    radial-gradient(ellipse 95% 85% at 50% -18%, rgba(255, 255, 255, 0.045) 0%, transparent 56%),
+    radial-gradient(ellipse 80% 70% at 12% 100%, rgba(255, 255, 255, 0.025) 0%, transparent 52%),
+    linear-gradient(180deg, #111214 0%, #15171a 45%, #111315 100%);
+}
+
+html {
+  min-height: 100%;
+  /* Native date/time pickers + scrollbars follow dark UI in supporting browsers */
+  color-scheme: dark;
+}
+
+body {
+  min-height: 100%;
+  background: var(--page-gradient);
+  background-attachment: fixed;
+}
+
+/* Native calendar icon on type="date" (Chromium/WebKit): default is often invisible on dark inputs */
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 1 !important;
+  filter: invert(1) brightness(1.28) contrast(1.15) !important;
+}
+
+.page-section {
+  margin-bottom: 32px;
+}
+
+.subtle-separator {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ios-form-shell {
+  width: 100%;
+  max-width: 460px;
+  padding: 24px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.06) 0%,
+      rgba(255, 255, 255, 0.015) 45%,
+      rgba(255, 255, 255, 0) 100%
+    ),
+    rgba(11, 11, 18, 0.7);
+  backdrop-filter: blur(12px);
+}
+
+/* Dot grid + soft mesh glow (typical Figma marketing frames) */
+.landing-hero-surface {
+  position: relative;
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.045) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+}
+
+.landing-hero-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 90% 70% at 50% -20%,
+    rgba(99, 102, 241, 0.16),
+    transparent 55%
+  );
+}
+
+/* MUI owns base typography via CssBaseline + Roboto; keep root minimal for Tailwind + @layer coexistence */
