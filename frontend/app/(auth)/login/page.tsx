@@ -9,6 +9,7 @@ import { AuthFieldWrap, AuthStudioInput, type AuthFocusKey } from "@/components/
 import { AuthStudioShell } from "@/components/auth/AuthStudioShell";
 import { LogoWordmark } from "@/components/LogoWordmark";
 import { useAuth } from "@/contexts/auth-context";
+import { safePostAuthRedirect } from "@/lib/auth-redirect";
 import { PRODUCT_NAME } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
@@ -61,7 +62,15 @@ export default function LoginPage() {
       } catch {
         /* ignore */
       }
-      await login(parsed.data.email, parsed.data.password);
+      const from =
+        typeof window !== "undefined"
+          ? new URLSearchParams(window.location.search).get("from")
+          : null;
+      await login(
+        parsed.data.email,
+        parsed.data.password,
+        safePostAuthRedirect(from)
+      );
     } catch (err) {
       setError(err instanceof Error ? err.message : "Sign in failed");
     } finally {

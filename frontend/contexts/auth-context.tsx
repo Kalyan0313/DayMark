@@ -20,8 +20,8 @@ import { getApiBaseUrl } from "@/lib/config";
 type AuthContextValue = {
   user: User | null;
   isReady: boolean;
-  login: (email: string, password: string) => Promise<void>;
-  register: (email: string, password: string, name?: string) => Promise<void>;
+  login: (email: string, password: string, redirectTo?: string) => Promise<void>;
+  register: (email: string, password: string, name?: string, redirectTo?: string) => Promise<void>;
   logout: () => Promise<void>;
   updateProfile: (patch: PatchUsersMeBody) => Promise<void>;
 };
@@ -94,20 +94,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const login = React.useCallback(
-    async (email: string, password: string) => {
+    async (email: string, password: string, redirectTo = "/dashboard") => {
       const { accessToken, user: u } = await postAuth("/auth/login", {
         email,
         password,
       });
       setAccessToken(accessToken);
       setUser(u);
-      router.push("/dashboard");
+      router.push(redirectTo);
     },
     [router]
   );
 
   const register = React.useCallback(
-    async (email: string, password: string, name?: string) => {
+    async (email: string, password: string, name?: string, redirectTo = "/dashboard") => {
       const { accessToken, user: u } = await postAuth("/auth/register", {
         email,
         password,
@@ -115,7 +115,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       });
       setAccessToken(accessToken);
       setUser(u);
-      router.push("/dashboard");
+      router.push(redirectTo);
     },
     [router]
   );

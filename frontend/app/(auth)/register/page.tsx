@@ -9,6 +9,7 @@ import { AuthFieldWrap, AuthStudioInput, type AuthFocusKey } from "@/components/
 import { AuthStudioShell } from "@/components/auth/AuthStudioShell";
 import { LogoWordmark } from "@/components/LogoWordmark";
 import { useAuth } from "@/contexts/auth-context";
+import { safePostAuthRedirect } from "@/lib/auth-redirect";
 import { PRODUCT_NAME } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
@@ -39,10 +40,15 @@ export default function RegisterPage() {
     const trimmedName = name.trim();
     try {
       setPending(true);
+      const from =
+        typeof window !== "undefined"
+          ? new URLSearchParams(window.location.search).get("from")
+          : null;
       await register(
         parsed.data.email,
         parsed.data.password,
-        trimmedName ? trimmedName : undefined
+        trimmedName ? trimmedName : undefined,
+        safePostAuthRedirect(from)
       );
     } catch (err) {
       setError(err instanceof Error ? err.message : "Registration failed");
