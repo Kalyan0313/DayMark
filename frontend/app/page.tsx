@@ -118,7 +118,10 @@ function HeroImageCollage() {
           sx={{
             display: "grid",
             gridTemplateColumns: { xs: "1fr", sm: "1.25fr 1fr" },
-            gridTemplateRows: { xs: "auto auto auto", sm: "minmax(140px, 1fr) minmax(140px, 1fr)" },
+            gridTemplateRows: {
+              xs: "auto auto auto",
+              sm: "minmax(140px, 1fr) minmax(140px, 1fr)",
+            },
             gap: { xs: 1, sm: 1.25 },
             minHeight: { xs: 0, sm: 300 },
           }}
@@ -282,87 +285,102 @@ export default function HomePage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               >
-              
-              <Box
-                component="h1"
-                className={heroDisplay.className}
-                sx={{
-                  m: 0,
-                  mb: 2.5,
-                  maxWidth: { xs: "100%", sm: 620 },
-                  fontSize: {
-                    xs: "clamp(2.35rem, 9.5vw, 3.15rem)",
-                    sm: "clamp(3rem, 8.5vw, 4.35rem)",
-                  },
-                  fontWeight: 400,
-                  lineHeight: { xs: 0.95, sm: 0.92 },
-                  letterSpacing: "-0.05em",
-                  textTransform: "uppercase",
-                  color: "#fafafa",
-                }}
-              >
-                <Box component="span" sx={{ display: "block" }}>
-                  Your routine
-                </Box>
                 <Box
-                  component="span"
+                  component="h1"
+                  className={heroDisplay.className}
                   sx={{
-                    display: "block",
-                    color: "transparent",
-                    WebkitTextStroke: "1.25px rgba(250, 250, 250, 0.92)",
-                    textShadow: "0 0 0.5px rgba(250, 250, 250, 0.15)",
+                    m: 0,
+                    mb: 2.5,
+                    maxWidth: { xs: "100%", sm: 620 },
+                    fontSize: {
+                      xs: "clamp(2.35rem, 9.5vw, 3.15rem)",
+                      sm: "clamp(3rem, 8.5vw, 4.35rem)",
+                    },
+                    fontWeight: 400,
+                    lineHeight: { xs: 0.95, sm: 0.92 },
+                    letterSpacing: "-0.05em",
+                    textTransform: "uppercase",
+                    color: "#fafafa",
                   }}
                 >
-                  One calm system
+                  <Box component="span" sx={{ display: "block" }}>
+                    Your routine
+                  </Box>
+                  <Box
+                    component="span"
+                    sx={{
+                      display: "block",
+                      color: "transparent",
+                      WebkitTextStroke: "1.25px rgba(250, 250, 250, 0.92)",
+                      textShadow: "0 0 0.5px rgba(250, 250, 250, 0.15)",
+                    }}
+                  >
+                    One calm system
+                  </Box>
                 </Box>
-              </Box>
-              <Typography
-                component="p"
-                className={heroMono.className}
-                sx={{
-                  maxWidth: 480,
-                  mb: 3.5,
-                  lineHeight: 1.65,
-                  fontSize: { xs: "0.65rem", sm: "0.7rem" },
-                  letterSpacing: "0.22em",
-                  textTransform: "uppercase",
-                  fontWeight: 500,
-                  color: "rgba(255, 255, 255, 0.42)",
-                }}
-              >
-                Plan the day, tie work to long-term goals, review honestly, and use AI outlines only
-                when you want them—without another noisy dashboard.
-              </Typography>
-              <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
-                <Button
-                  component={NextLink}
-                  href="/register"
-                  variant="contained"
-                  size="large"
-                  sx={{ ...landingButtonPrimary, minWidth: 176, py: 1.4, px: 2.5 }}
+                <Typography
+                  component="p"
+                  className={heroMono.className}
+                  sx={{
+                    maxWidth: 480,
+                    mb: 3.5,
+                    lineHeight: 1.65,
+                    fontSize: { xs: "0.65rem", sm: "0.7rem" },
+                    letterSpacing: "0.22em",
+                    textTransform: "uppercase",
+                    fontWeight: 500,
+                    color: "rgba(255, 255, 255, 0.42)",
+                  }}
                 >
-                  Create free account
-                </Button>
-                <Button
-                  component={NextLink}
-                  href="/login"
-                  variant="outlined"
-                  size="large"
-                  sx={{ ...landingButtonSecondary, minWidth: 132, py: 1.4 }}
-                >
-                  Sign in
-                </Button>
-              </Stack>
+                  Plan the day, tie work to long-term goals, review honestly,
+                  and use AI outlines only when you want them—without another
+                  noisy dashboard.
+                </Typography>
+                <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+                  <Button
+                    component={NextLink}
+                    href="/register"
+                    variant="contained"
+                    size="large"
+                    sx={{
+                      ...landingButtonPrimary,
+                      minWidth: 176,
+                      py: 1.4,
+                      px: 2.5,
+                    }}
+                  >
+                    Create free account
+                  </Button>
+                  <Button
+                    component={NextLink}
+                    href="/login"
+                    variant="outlined"
+                    size="large"
+                    sx={{ ...landingButtonSecondary, minWidth: 132, py: 1.4 }}
+                  >
+                    Sign in
+                  </Button>
+                </Stack>
               </motion.div>
             </Grid>
             <Grid size={{ xs: 12, lg: 6 }}>
-              <Box sx={{ maxWidth: 500, mx: { xs: "auto", lg: "none" }, ml: { lg: "auto" } }}>
+              <Box
+                sx={{
+                  maxWidth: 500,
+                  mx: { xs: "auto", lg: "none" },
+                  ml: { lg: "auto" },
+                }}
+              >
                 <motion.div
                   initial={{ opacity: 0, y: 28, scale: 0.98 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
-                  transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{
+                    duration: 0.65,
+                    delay: 0.08,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                 >
-                <HeroImageCollage />
+                  <HeroImageCollage />
                 </motion.div>
                 <Typography
                   variant="caption"
@@ -398,7 +416,11 @@ export default function HomePage() {
                   initial={{ opacity: 0, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-24px" }}
-                  transition={{ duration: 0.4, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{
+                    duration: 0.4,
+                    delay: i * 0.08,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                 >
                   <Stack direction="row" spacing={1.75} alignItems="flex-start">
                     <Box
@@ -419,10 +441,19 @@ export default function HomePage() {
                       <TrustIcon size={20} strokeWidth={1.85} />
                     </Box>
                     <Box>
-                      <Typography variant="subtitle2" fontWeight={700} letterSpacing="-0.02em" gutterBottom>
+                      <Typography
+                        variant="subtitle2"
+                        fontWeight={700}
+                        letterSpacing="-0.02em"
+                        gutterBottom
+                      >
                         {title}
                       </Typography>
-                      <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.65 }}>
+                      <Typography
+                        variant="body2"
+                        color="text.secondary"
+                        sx={{ lineHeight: 1.65 }}
+                      >
                         {sub}
                       </Typography>
                     </Box>
@@ -453,29 +484,29 @@ export default function HomePage() {
             viewport={{ once: true, margin: "-40px" }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           >
-          <Typography
-            variant="h3"
-            sx={{
-              fontSize: { xs: "1.5rem", sm: "1.85rem" },
-              fontWeight: 700,
-              letterSpacing: "-0.03em",
-              mb: 1.5,
-            }}
-          >
-            Start your routine today
-          </Typography>
-          <Typography color="text.secondary" sx={{ mb: 3, lineHeight: 1.75 }}>
-            Free to try. No card required for the core experience.
-          </Typography>
-          <Button
-            component={NextLink}
-            href="/register"
-            variant="contained"
-            size="large"
-            sx={{ ...landingButtonPrimary, px: 4, py: 1.4 }}
-          >
-            Get started free
-          </Button>
+            <Typography
+              variant="h3"
+              sx={{
+                fontSize: { xs: "1.5rem", sm: "1.85rem" },
+                fontWeight: 700,
+                letterSpacing: "-0.03em",
+                mb: 1.5,
+              }}
+            >
+              Start your routine today
+            </Typography>
+            <Typography color="text.secondary" sx={{ mb: 3, lineHeight: 1.75 }}>
+              Free to try. No card required for the core experience.
+            </Typography>
+            <Button
+              component={NextLink}
+              href="/register"
+              variant="contained"
+              size="large"
+              sx={{ ...landingButtonPrimary, px: 4, py: 1.4 }}
+            >
+              Get started free
+            </Button>
           </motion.div>
         </Container>
       </Box>
@@ -496,43 +527,91 @@ export default function HomePage() {
               <Box sx={{ mb: 1 }}>
                 <LogoWordmark size="lg" />
               </Box>
-              <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.7 }}>
+              <Typography
+                variant="body2"
+                color="text.secondary"
+                sx={{ lineHeight: 1.7 }}
+              >
                 {PRODUCT_TAGLINE} Built for people preparing for what’s next.
               </Typography>
             </Grid>
             <Grid size={{ xs: 6, sm: 4, md: 2 }}>
-              <Typography variant="caption" fontWeight={700} color="text.secondary" letterSpacing="0.1em" display="block" sx={{ mb: 1.5 }}>
+              <Typography
+                variant="caption"
+                fontWeight={700}
+                color="text.secondary"
+                letterSpacing="0.1em"
+                display="block"
+                sx={{ mb: 1.5 }}
+              >
                 Product
               </Typography>
               <Stack spacing={1}>
-                <Link component={NextLink} href="/dashboard" underline="hover" variant="body2" color="text.secondary">
+                <Link
+                  component={NextLink}
+                  href="/dashboard"
+                  underline="hover"
+                  variant="body2"
+                  color="text.secondary"
+                >
                   Dashboard
                 </Link>
               </Stack>
             </Grid>
             <Grid size={{ xs: 6, sm: 4, md: 2 }}>
-              <Typography variant="caption" fontWeight={700} color="text.secondary" letterSpacing="0.1em" display="block" sx={{ mb: 1.5 }}>
+              <Typography
+                variant="caption"
+                fontWeight={700}
+                color="text.secondary"
+                letterSpacing="0.1em"
+                display="block"
+                sx={{ mb: 1.5 }}
+              >
                 Account
               </Typography>
               <Stack spacing={1}>
-                <Link component={NextLink} href="/login" underline="hover" variant="body2" color="text.secondary">
+                <Link
+                  component={NextLink}
+                  href="/login"
+                  underline="hover"
+                  variant="body2"
+                  color="text.secondary"
+                >
                   Sign in
                 </Link>
-                <Link component={NextLink} href="/register" underline="hover" variant="body2" color="text.secondary">
+                <Link
+                  component={NextLink}
+                  href="/register"
+                  underline="hover"
+                  variant="body2"
+                  color="text.secondary"
+                >
                   Register
                 </Link>
               </Stack>
             </Grid>
             <Grid size={{ xs: 12, sm: 4, md: 4 }}>
-              <Typography variant="caption" fontWeight={700} color="text.secondary" letterSpacing="0.1em" display="block" sx={{ mb: 1.5 }}>
+              <Typography
+                variant="caption"
+                fontWeight={700}
+                color="text.secondary"
+                letterSpacing="0.1em"
+                display="block"
+                sx={{ mb: 1.5 }}
+              >
                 Legal
               </Typography>
               <Typography variant="body2" color="text.secondary">
-                Use responsibly. Your data is scoped to your account on the server.
+                Use responsibly. Your data is scoped to your account on the
+                server.
               </Typography>
             </Grid>
           </Grid>
-          <Typography variant="body2" color="text.secondary" sx={{ mt: 4, pt: 3, borderTop: 1, borderColor: "divider" }}>
+          <Typography
+            variant="body2"
+            color="text.secondary"
+            sx={{ mt: 4, pt: 3, borderTop: 1, borderColor: "divider" }}
+          >
             © {new Date().getFullYear()} {PRODUCT_NAME}
           </Typography>
         </Container>

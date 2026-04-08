@@ -87,7 +87,7 @@ export default function LoginPage() {
           transition={{ type: "spring", duration: 0.6 }}
           className="flex justify-center"
         >
-          <LogoWordmark size="lg" />
+          <LogoWordmark size="xl" />
         </motion.div>
         <motion.h1
           initial={{ opacity: 0, y: 10 }}
